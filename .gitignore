@@ -15,7 +15,6 @@ env/
 .vscode/
 .idea/
 *.swp
-*.tsbuildinfo
 
 # OS
 .DS_Store
@@ -33,43 +32,6 @@ backend/uploads/
 backend/logs/
 *.local-demo.log
 *.db
-backend/debug_structural_info/
-debug_structural_info/
-backend/.pytest_cache/
-backend/.mypy_cache/
-backend/.ruff_cache/
-
-# Local Codex/document workspaces and machine-specific handoff notes
-/.codex_work/
-/.docx_work_d1_10/
-/.server_sync/
-/开发任务交接上下文_2026-08-08.md
-/docker-compose.local-test.yml
-
-# Project-internal progress reports and test screenshots are not part of the app source
-backend/docs/
-backend/tests/fixtures/renders/
-backend/tests/fixtures/floorplans/renders/
-backend/tests/fixtures/*report*.md
-backend/tests/fixtures/*results*
-backend/tests/fixtures/*console*.log
-backend/tests/fixtures/*error*.log
-backend/tests/fixtures/d3_stage4_*
-backend/tests/fixtures/floorplans/*report*.md
-backend/tests/fixtures/floorplans/*summary*.md
-backend/tests/fixtures/floorplans/*results*
-backend/tests/fixtures/floorplans/*console*.log
-backend/tests/fixtures/floorplans/*error*.log
-
-# One-off server acceptance scripts referenced a retired test host
-/backend/run_full_workflow_test.py
-/backend/download_render_images.py
-/backend/rebuild_from_structural_info_result.json
-/backend/scene_availability_check.json
-/backend/scripts/continue_floorplan_chat.py
-/backend/scripts/run_d3_full_e2e.py
-/backend/scripts/run_floorplan_full_e2e.py
-/backend/tests/fixtures/floor_plan.py
 
 
 
@@ -83,6 +45,7 @@ backend/output/
 
 # AI Generated Docs
 docs/
+!backend/docs/
 
 # Frontend
 frontend/node_modules/

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 import signal
+from pathlib import Path
 
 MAX_RETRIES = 5
 BASE_DELAY = 3  # 首次重启等待秒数
@@ -24,7 +25,7 @@ def run_server():
         "--port", "8080",
         "--reload",
     ]
-    return subprocess.Popen(cmd, cwd=r"D:\CodeProject\家居_检索\asset-matching-agent\backend")
+    return subprocess.Popen(cmd, cwd=Path(__file__).resolve().parent)
 
 def main():
     global retries

@@ -127,7 +127,7 @@ Agent 引擎支持多轮工具调用循环与流式输出，工具集预留扩�
 ## 项目结构
 
 ```
-asset-matching-agent/
+asset_matching_agent/
 ├── backend/
 │   ├── app/
 │   │   ├── __init__.py

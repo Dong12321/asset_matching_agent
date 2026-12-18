@@ -57,7 +57,7 @@ idle
 
 ## 2. LLM 工具集 (Tools)
 
-工具通过 `BaseTool` 接口 ([backend/app/chat/agent/tools/base.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/base.py)) 实现, 由 `engine.py:88-100` 的 `ToolRegistry` 统一注册。
+工具通过 `BaseTool` 接口 ([backend/app/chat/agent/tools/base.py](./app/chat/agent/tools/base.py)) 实现, 由 `engine.py:88-100` 的 `ToolRegistry` 统一注册。
 
 ### 2.1 注册到主会话 LLM 的工具 (10 个)
 
@@ -89,7 +89,7 @@ idle
 
 ## 3. style_match 工具: 4 阶段编排
 
-入口: [backend/app/chat/agent/tools/style_match/tool.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/style_match/tool.py)
+入口: [backend/app/chat/agent/tools/style_match/tool.py](./app/chat/agent/tools/style_match/tool.py)
 
 `StyleMatchTool.execute(style, conversation_id, rooms=None, categories=None)` 是主入口, 串联 4 个 Stage。
 
@@ -97,7 +97,7 @@ idle
 
 ### Stage 1 — 意图解析 (joint room + cat)
 
-文件: [stage1/](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/style_match/stage1/)
+文件: [stage1/](./app/chat/agent/tools/style_match/stage1/)
 
 **目的**: 把用户自然语言"客厅沙发换成奶油风, 厨房柜子也换了"解析成 `{room_id: [cat, ...]}`。
 
@@ -119,7 +119,7 @@ idle
 
 ### Stage 2 — 并行检索 (每个资产 1 次完整 pipeline)
 
-文件: [stage2/](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/style_match/stage2/)
+文件: [stage2/](./app/chat/agent/tools/style_match/stage2/)
 
 每个 task 走多路召回 + 综合排序:
 
@@ -151,7 +151,7 @@ AssetTask(search_query, search_tags, category)
 
 ### Stage 3 — 选优 (v2 规则版)
 
-文件: [stage3/select_best_per_asset.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/style_match/stage3/select_best_per_asset.py)
+文件: [stage3/select_best_per_asset.py](./app/chat/agent/tools/style_match/stage3/select_best_per_asset.py)
 
 **v2 简化**: 不调 LLM #3, 硬过滤 `category` 严格匹配后取 #1。
 
@@ -161,7 +161,7 @@ AssetTask(search_query, search_tags, category)
 
 ### Stage 4 — 应用替换 (5 步串联)
 
-文件: [stage4/](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/style_match/stage4/)
+文件: [stage4/](./app/chat/agent/tools/style_match/stage4/)
 
 ```
 1. patch_structural_info    纯函数, 改 structural_info 字典中的 rule_furniture._id
@@ -182,7 +182,7 @@ AssetTask(search_query, search_tags, category)
 
 ## 4. 资产替换工具: `replace_asset` (单点)
 
-文件: [backend/app/chat/agent/tools/floor_plan_tools.py:591-849](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/floor_plan_tools.py#L591-L849)
+文件: [backend/app/chat/agent/tools/floor_plan_tools.py:591-849](./app/chat/agent/tools/floor_plan_tools.py#L591-L849)
 
 **签名**: `replace_asset(room_id, new_model_id, old_asset_id="", category="", auto_render=True)`
 
@@ -207,7 +207,7 @@ AssetTask(search_query, search_tags, category)
 
 ## 5. 渲染工具: `batch_render`
 
-文件: [backend/app/chat/agent/tools/batch_render.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/tools/batch_render.py)
+文件: [backend/app/chat/agent/tools/batch_render.py](./app/chat/agent/tools/batch_render.py)
 
 **签名**: `batch_render(conversation_id, rooms=None, ...)`, `rooms` 默认 `["livingroom_0", "kitchen_0", "bedroom_0"]`
 
@@ -225,7 +225,7 @@ AssetTask(search_query, search_tags, category)
 
 ## 6. chat 路径: 多模态对话
 
-文件: [backend/app/chat/agent/engine.py:534-622](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/engine.py#L534-L622)
+文件: [backend/app/chat/agent/engine.py:534-622](./app/chat/agent/engine.py#L534-L622)
 
 当 router 判定 `intent=chat` 时:
 1. 加载 `session.latest_render_images` (最多 3 张)
@@ -240,7 +240,7 @@ AssetTask(search_query, search_tags, category)
 
 ## 7. 引擎总览: 路由驱动
 
-文件: [backend/app/chat/agent/engine.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/chat/agent/engine.py)
+文件: [backend/app/chat/agent/engine.py](./app/chat/agent/engine.py)
 
 **入口**: `Engine.execute_stream(messages, conversation_id, user_id)` (SSE 流式)
 
@@ -268,11 +268,11 @@ SSE 事件流 (start / route_intent / tool_call_start / tool_call_result / conte
 
 ## 8. 平台集成: 鉴权 + 异步任务轮询
 
-**主动鉴权** ([backend/app/auth/platform_auth.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/auth/platform_auth.py)):
+**主动鉴权** ([backend/app/auth/platform_auth.py](./app/auth/platform_auth.py)):
 - ak/sk HMAC-SHA256 签名 → Bearer Token
 - Redis 缓存 + 内存降级, 401 自动重试
 
-**异步任务轮询** ([backend/app/floor_plan/platform_client.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/floor_plan/platform_client.py)):
+**异步任务轮询** ([backend/app/floor_plan/platform_client.py](./app/floor_plan/platform_client.py)):
 - 平台任务 (layout_recognition / build_scene / render) 都是异步, 提交后拿 `task_id` 轮询
 - `poll_task()` 通用轮询函数, max_retries + interval 可配
 - 各阶段不同:
@@ -283,7 +283,7 @@ SSE 事件流 (start / route_intent / tool_call_start / tool_call_result / conte
 
 ## 9. 数据库模型 (摘要)
 
-[backend/app/database/models.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/database/models.py)
+[backend/app/database/models.py](./app/database/models.py)
 
 | 表 | 用途 |
 |---|---|
@@ -297,7 +297,7 @@ SSE 事件流 (start / route_intent / tool_call_start / tool_call_result / conte
 
 ## 10. 关键服务
 
-[backend/app/floor_plan/service.py](file:///d:/CodeProject/家居_检索/asset-matching-agent/backend/app/floor_plan/service.py)
+[backend/app/floor_plan/service.py](./app/floor_plan/service.py)
 
 - `get_or_create_floor_plan_session()` — 按 (user_id, conversation_id) 取或建
 - `update_floor_plan_session(**kwargs)` — 通用更新 (走 `setattr` + 自动 commit)

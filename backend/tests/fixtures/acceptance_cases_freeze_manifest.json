@@ -1,0 +1,20 @@
+{
+  "freeze_id": "A1-D1-v1.1-20260825",
+  "dataset": "acceptance_cases.jsonl",
+  "capability": "A1",
+  "version": "D1-v1.1",
+  "frozen_at": "2026-08-25",
+  "case_count": 20,
+  "turn_count": 27,
+  "group_distribution": {
+    "style": 4,
+    "atmosphere": 4,
+    "spatial_preference": 4,
+    "multi_turn_reference": 4,
+    "cross_room": 4
+  },
+  "sha256": "cfba36078bb173a450528ad2131c7049c89c95cf2f718fb57a7361ca4a1ce7de",
+  "review_status": "approved",
+  "policy": "冻结后只增不删；修改既有样本必须升版本并记录原因。",
+  "note": "用户已确认可以执行冻结；冻结时未修改用户输入、预期条件和人工评价规则。"
+}

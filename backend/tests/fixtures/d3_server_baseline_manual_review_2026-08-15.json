@@ -1,0 +1,22 @@
+{
+  "baseline": "current_server_before_d3_optimization_deploy",
+  "case_id": "A3-D3-001",
+  "reviewed_at": "2026-08-15",
+  "status": "failed",
+  "reference_key_constraints": {
+    "core_category": "多人位沙发",
+    "main_color_and_pattern": "蓝/黑/白报纸印花",
+    "material": "布艺",
+    "shape": "低矮、宽大、分块饱满靠背"
+  },
+  "observed_result": {
+    "replacement_record": "livingroom_0/separate_sofa",
+    "visual": "米白色素面沙发，未呈现蓝/黑/白报纸印花；画面中央还出现遮挡主体的大型木质堆叠物。"
+  },
+  "accepted_hit_dimensions": [],
+  "non_qualifying_similarity": [
+    "结果同为布艺软体家具，但这一点过于宽泛，不能代表参考图最关键的类别、主色和图案约束已经命中。"
+  ],
+  "reason": "虽然场景已重建并返回一张渲染图，但服务端记录把目标替换为 separate_sofa，且渲染结果未保留参考图最明显的蓝/黑/白报纸印花与主色特征；同时服务端未留存结构化理解、最终方案和 modelID，不能按 D3/A3 证据口径验收通过。",
+  "render_artifact": "backend/tests/fixtures/floorplans/renders/d3_baseline_A3-D3-001_after_livingroom_0.png"
+}

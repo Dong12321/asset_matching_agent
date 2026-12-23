@@ -4,6 +4,8 @@
 
 [家具检索实战记录](backend/furniture_bge/README.md) · 用 BGE 做中文检索微调，查看资产补齐、训练过程和退步案例。
 
+[家具意图识别实验](backend/furniture_sft/README.md) · 在本机微调 Qwen，区分查看与修改，检查模型能否保留房间和材质要求。
+
 ## 系统架构
 
 ```

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="上一轮选了一把北欧风餐椅，这一轮想换客厅沙发。系统沿用“北欧风”，只在沙发里挑选，再把选中的模型放到客厅原来的位置。">
+<title>资产搭配 · 技术架构图解</title>
+<style>
+:root{--ink:#18263e;--sub:#50617b;--muted:#586984;--blue:#5644b3;--pale:#f0edfc;--teal:#087663;--sage:#e5f5ef;--gold:#ffc849;--paper:#fafbf9;--line:#d8dfe9;--mono:Consolas,monospace;--shadow:0 7px 20px #1e3b610a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input,select{font:inherit}input{accent-color:var(--blue)}button,select{cursor:pointer;color:inherit}button{background:none;border:0;padding:0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee9328;outline-offset:4px}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}p{color:var(--sub)}h1,h2,h3,h4{line-height:1.4}b,strong{font-weight:700}code,.mono{font: .91em/1.55 var(--mono);overflow-wrap:anywhere}code{background:#edf1f7;border-radius:4px;color:#29436b;padding:2px 5px}.wrap{max-width:1170px;width:90%;margin:auto}.icon{display:inline-block;width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}.between,.flex{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.start{align-items:flex-start}small,.small{font-size:13px;color:var(--muted)}
+header{background:#fafbf9;position:sticky;top:0;z-index:8;border-bottom:1px solid #e4e8ee}
+header .wrap{height:72px}.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font:bold 23px/1.1 Arial,sans-serif;letter-spacing:-.9px;white-space:nowrap}.logo span{border-left:1px solid #c9d1de;padding-left:14px;margin-left:4px;font:600 15px/1.25 "Microsoft YaHei",sans-serif;letter-spacing:0}.logo:hover,nav a:hover{text-decoration:none}
+nav{display:flex;align-items:stretch;gap:30px;height:100%}nav a{display:flex;align-items:center;position:relative;color:var(--sub);font-size:14px;white-space:nowrap}nav a:hover,nav a.on{color:var(--blue)}nav a.on:after{content:"";height:3px;background:var(--blue);position:absolute;bottom:0;left:0;right:0;border-radius:2px}
+.print{padding:6px 13px;border:1px solid #cdd5e1;border-radius:8px;background:white;font-size:14px;white-space:nowrap}.print .icon{width:17px;margin-right:6px}.print:hover,.light:hover{color:var(--blue);border-color:var(--blue)}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:2%;align-items:center;padding:46px 0 42px}
+.kicker{display:flex;gap:9px;align-items:center;font-size:13px;letter-spacing:1.6px;color:var(--blue);font-weight:700;margin-bottom:13px}.kicker:before{content:"";width:24px;height:3px;background:currentColor;border-radius:1px}
+h1{font-size:clamp(36px,3.65vw,53px);line-height:1.32;letter-spacing:-1.9px}h1 em{font-style:normal;color:var(--blue);white-space:nowrap;position:relative;z-index:1}h1 em:after{content:"";position:absolute;bottom:6%;height:19%;background:#ffe49a;left:2px;right:2px;z-index:-1;transform:rotate(-1.5deg)}.intro{margin-top:17px;max-width:520px;line-height:1.9;font-size:17px}
+.go{margin-top:22px;display:inline-flex;gap:12px;align-items:center;color:var(--blue);font-size:15px;font-weight:700}.go .icon{border:1px solid #c8d5ff;width:28px;height:28px;border-radius:50%;padding:4px;background:white}
+.scene{position:relative;isolation:isolate;min-height:294px;padding:14px 4% 8px;background-image:radial-gradient(#c5d0e6 1px,transparent 1.2px);background-size:16px 16px}
+.scene:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,transparent 57%,var(--paper) 92%)}
+
+
+
+
+
+section{padding:55px 0 57px;border-top:1px solid var(--line)}#map{padding-top:34px}.num{font:700 14px/1 var(--mono);color:var(--blue);padding:8px;background:#e9efff;border-radius:8px;letter-spacing:0}
+h2{font-size:clamp(23px,2.15vw,30px);letter-spacing:-.6px;display:flex;align-items:center;gap:12px}
+.sectionHead{margin-bottom:23px}.sectionHead p{margin-top:9px;font-size:15px}.seg{display:flex;flex:none;background:#e9edf3;border:1px solid #e1e6ed;padding:4px;border-radius:11px;gap:3px}.seg button{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#505e76;font-size:14px;padding:7px 16px;line-height:1.55;font-weight:600;border-radius:8px;white-space:nowrap}.seg button:hover{color:var(--blue)}.seg button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 5px #223f6720}.seg .icon{width:17px}
+.panel{border:1px solid var(--line);border-radius:19px;background:white;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+#route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px;background-image:radial-gradient(#d6deeb 1px,transparent 1px);background-size:16px 16px;background-color:#f6f9fd;padding:30px 34px;border-bottom:1px solid var(--line)}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:white;border:1.5px solid #ccd6e5;min-height:152px;border-radius:13px;box-shadow:0 3px 0 #e9eff7;transition:background .16s,border-color .16s}
+.node .icon{width:34px;height:34px;stroke-width:1.55;color:#436087;margin:4px 0 7px}.node strong{font-size:17px}.node .seq{position:absolute;left:13px;top:10px;font:600 12px var(--mono);color:#70849f}.node[aria-pressed=true],.node:hover{border-color:var(--blue);background:#f0f5ff}.node[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue),0 3px 0 #d7e2ff;color:#173fba}.node[aria-pressed=true] .icon,.node[aria-pressed=true] .seq{color:var(--blue)}.node:not(:last-child):after{content:"";position:absolute;left:calc(100% + 5px);width:28px;height:12px;background:#8096b7;clip-path:polygon(0 42%,72% 42%,72% 0,100% 50%,72% 100%,72% 58%,0 58%)}
+.readout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(225px,1fr);gap:28px;padding:25px 34px 26px;align-items:center}.readout h3{font-size:20px}.readout p{margin:9px 0 8px;font-size:15px}.src{font:13px/1.45 var(--mono);overflow-wrap:anywhere}.src .icon{width:14px;height:14px;margin-left:3px}
+.io{border-left:1px solid var(--line);padding-left:26px}.io>div{display:flex;align-items:baseline;gap:12px;font-size:14px}.io>div+div{margin-top:10px}.io span{flex:none;color:var(--blue);font-size:12px;background:var(--pale);padding:2px 10px;border-radius:6px}.io>div+div span{color:var(--teal);background:var(--sage)}
+.note{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.8;color:#52617c;margin-top:17px}.note .icon{color:var(--blue);margin-top:3px;width:18px;height:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}.pad{padding:30px 32px;min-width:0}.two>.pad+.pad{border-left:1px solid var(--line)}.mist{background:#f4f7fc}.tag{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--blue);margin-bottom:12px}.tag .icon{width:18px}.q{font-size:23px;letter-spacing:-.3px;margin:10px 0 16px}.choice{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 22px}.choice button{padding:5px 13px;font-size:14px;border:1px solid #c7d1de;border-radius:8px;background:white}.choice button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}.choice button:hover{border-color:var(--blue)}
+.answer{border-left:3px solid #149278;background:var(--sage);padding:15px 19px;border-radius:0 8px 8px 0;margin-top:17px}.answer b{font-size:18px;color:#086451}.answer p{font-size:14px;margin-top:6px;color:#255d56}.ticket{border:1px solid #d6deeb;background:white;padding:21px;border-radius:12px}.ticket h4{margin:4px 0 14px;font-size:17px}.statement{display:block;padding:6px 12px;border-radius:5px;border-left:3px solid transparent;color:var(--sub);font-size:15px}.statement.matched{background:#fff0bd;color:#593f04;border-color:#edaa21;font-weight:bold}.ticket footer{margin-top:14px;border-top:1px dashed #dbe2ed;padding-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 7px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}td:last-child{font:15px var(--mono)}
+details{border-top:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;gap:20px;justify-content:space-between;align-items:center;font-size:16px;color:var(--ink);font-weight:600;padding:18px 28px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--blue);font:23px var(--mono)}details[open] summary:after{content:"−"}summary:hover{color:var(--blue)}details>div{padding:0 28px 22px}details p{margin:5px 0 12px;font-size:15px}details p:last-child{margin-bottom:0}
+.chips{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-bottom:20px}.chips>div{padding:22px 23px 20px}.chips h3{font-size:17px;margin-bottom:8px}.chips .icon{color:var(--blue);margin-right:8px;width:22px;height:22px}.chips p{font-size:14px}.chips .mono{color:var(--blue);font-size:14px}.short{font-size:15px}
+
+
+.window{font-size:16px;color:#2245b2;margin:16px 0 0;padding:11px 14px;background:var(--pale);border-radius:7px}.filekey{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:11px 0}.filekey code{font-size:14px;border:1px solid #d4dfec;overflow-wrap:anywhere}
+
+
+.caution{background:#fff6dd;border:1px solid #ebd59e;border-radius:12px;padding:20px 25px;margin-top:18px}.caution h3{font-size:17px;color:#754b05;margin-bottom:8px}.caution .icon{margin-right:8px}.caution p{font-size:15px;color:#695323}
+.end{padding:23px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.end .flex{flex-wrap:wrap;gap:19px}.end a{white-space:nowrap}.end .icon{height:15px;width:15px;margin-left:3px}
+.printLane{display:none}
+@media(max-width:1040px){.wrap{width:93%}nav{gap:17px}.sheet{width:90%;padding:18px 22px 31px;margin-left:2%}.bubble{width:91%}.detailArrow{left:-4%;width:15%}#route{padding:25px 20px;gap:26px}.node:not(:last-child):after{width:20px;left:calc(100% + 4px)}.node small{font-size:12px}.node strong{font-size:16px}.pad{padding:25px 23px}.intro{font-size:16px}.hero{gap:20px}.track button{font-size:11px}}
+@media(max-width:820px){html{scroll-padding-top:101px}.wrap{width:91%}header .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}nav{order:3;width:100%;height:44px;gap:8px;justify-content:space-between;margin-top:3px}nav a{font-size:14px}.print{padding:4px 10px}.logo{font-size:21px}.logo span{font-size:14px}.hero{grid-template-columns:1fr;padding:35px 0 27px;gap:14px}.scene{width:min(100%,480px);margin:auto;padding-top:23px;min-height:265px}.detailArrow{left:-2%}.intro{max-width:680px;margin-top:12px}.go{margin-top:14px}h1{font-size:clamp(29px,7vw,42px);letter-spacing:-1px}
+.sectionHead.between{align-items:flex-start;flex-direction:column;gap:14px}.sectionHead{margin-bottom:18px}.sectionHead p{margin-top:9px}.seg button{padding:7px 13px}.pad,.readout{padding:22px}.readout,.two,.roles,.chunkbox{grid-template-columns:1fr}.readout{gap:16px}.io{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}.two>.pad+.pad,.board+.pad,.roles>.pad+.pad{border:0;border-top:1px solid var(--line)}.board{border:0}.chips{grid-template-columns:1fr;gap:10px}.chips>div{padding:16px 20px}.end{flex-direction:column;align-items:flex-start}.track button{font-size:13px}.hero .kicker{margin-bottom:10px}.node{min-height:125px}.node small{display:none}.node .seq{font-size:11px;left:9px;top:7px}.node .icon{width:27px;height:27px;margin:6px 0}.node strong{font-size:14px}#route{gap:19px;padding:18px 14px}.node:not(:last-child):after{width:14px;left:calc(100% + 4px)}section{padding:36px 0}.sectionHead p{font-size:14px}summary{padding:15px 21px}details>div{padding:0 21px 19px}.q{font-size:21px}.ticket{padding:17px}.caution{padding:18px 20px}.level{grid-template-columns:74px 1fr 54px}.total strong{font-size:38px}}
+@media(max-width:600px){#route{grid-template-columns:1fr;gap:13px;padding:15px}.node{min-height:53px;display:grid;grid-template-columns:21px 25px 1fr auto;align-items:center;gap:9px;text-align:left;padding:0 13px;border-radius:8px}.node strong{font-size:15px}.node .seq{position:static;font-size:12px}.node small{display:block;font-size:12px}.node .icon{width:22px;height:22px}.node:not(:last-child):after{left:calc(50% - 5px);top:calc(100% + 2px);width:10px;height:10px;transform:rotate(90deg)}.scene{min-height:240px}.sheet{padding:14px 15px 26px}.sheet h3{font-size:16px}.sheet p{font-size:13px;padding-right:5px}.bubble b{font-size:15px}.bubble{padding:13px 14px}.lens{width:18%;right:-3%;top:36%}.intro{font-size:15px}.hero{padding-top:29px}.logo span{padding-left:9px;font-size:13px}.logo{gap:6px}.logo svg{width:28px}.print{font-size:13px}h2{gap:9px}.num{font-size:12px;padding:7px}.pad,.readout{padding:18px}.ticket{padding:15px}.statement{font-size:14px;padding:7px 8px}.choice button{padding:5px 11px}.track button{font-size:11px}.level{font-size:13px}.io>div{font-size:13px;gap:8px}.readout h3{font-size:18px}td:last-child{font-size:13px}th,td{padding:9px 4px}.q{font-size:20px}.small,small{font-size:12px}.chips p{font-size:14px}.sectionHead .seg{width:100%}.sectionHead .seg button{flex:1}}
+@media(max-width:360px){.node{gap:6px;padding:0 8px}.node small{font-size:11px}.logo span{display:none}.track button{font-size:10px}.choice button{padding:4px 8px}nav a{font-size:13px}.level{grid-template-columns:65px 1fr 48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{@page{margin:13mm 14mm;size:A4}*{print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important}body{font-size:10pt;background:white}.wrap{width:100%}header{position:static}header .wrap{height:44px}nav,.print,.go,.seg,.choice,.end,#route,.readout,.scene,.nosheet{display:none!important}.printLane{display:block;padding:12px 20px}.printLane h3{margin:10px 0 6px}.printLane p{font-size:10pt;margin-bottom:6px}.hero{display:block;padding:20px 0}.intro{font-size:11pt;max-width:none}h1{font-size:25px}h1 br{display:none}section,#map{padding:22px 0}.sectionHead{margin-bottom:15px}h2{font-size:20px}.panel{overflow:visible}.two,.roles,.chunkbox{display:block}.pad{padding:15px}.chips{gap:8px}.chips>div{padding:12px}.two>.pad+.pad{border:0}.pad,details,.chips,.caution,.printLane p,figure{break-inside:avoid}h2,h3,.sectionHead{break-after:avoid}.board{border-right:none}details>div{display:block!important}summary{padding:10px 20px}details>div{padding:0 20px 12px}summary:after{display:none}.track{height:29px}.ticket{padding:12px}.answer{margin-top:10px}.small,.short,.note,details p,.caution p,.intro,.statement,.sectionHead p{font-size:10pt}.q,.chunkbox h3,.roles h3{font-size:16px}.end{display:none}}
+.layers{margin-top:22px;border:1px solid var(--line);background:#fff;border-radius:15px}
+.layers summary{padding:18px 26px}.layers summary .icon{color:var(--blue);margin-right:9px}
+.blueprint{display:grid;grid-template-columns:.9fr 56px 2.1fr;align-items:center;gap:6px;padding:0 26px 22px}
+.component,.engine{padding:15px 17px;border:1px solid #d0ddec;border-radius:11px;background:#f6f9fd;min-width:0}
+.component b{display:block;font-size:15px}.component .icon{color:var(--blue);width:18px;margin-right:6px}
+.component p{font-size:14px;margin:6px 0;line-height:1.72}.component small{font:12px/1.6 var(--mono);color:#2d5383;display:block;overflow-wrap:anywhere}
+.connector{text-align:center;color:#57739d;font-size:12px;line-height:1.5}.connector span{display:block;font:24px/1.1 Arial,sans-serif}
+.engine{background:#f1f6ff;border-color:#cddaf6;padding:17px}
+.backend{margin:0 auto 13px;line-height:1.75;font-size:14px;color:#3b5378}
+.backend b{color:#1d409f;display:block;font-size:16px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.services .component{background:white;padding:12px 14px}
+.layerCaption{font-size:14px;padding:0 26px 19px;line-height:1.8}
+@media(max-width:960px){.blueprint{grid-template-columns:1fr;padding:0 18px 18px}.connector{display:flex;flex-direction:row;align-items:center;gap:12px;justify-content:center}.connector span{transform:rotate(90deg)}}
+@media(max-width:620px){.services{grid-template-columns:1fr}.layers summary{padding:16px 19px}.engine{padding:14px}.layerCaption{padding:0 18px 16px}}
+@media print{.blueprint{display:block}.connector{display:none}.component{padding:7px}.layers .component,.layers .backend{break-inside:avoid}.layers{break-inside:auto}.services{display:flex}.services>div{flex:1}.layerCaption{font-size:10pt}}
+
+:root{--blue:#5644b3;--pale:#f0edfc;--mark:#ffe096}body{background:#fbfcfb}
+.hero{padding:38px 0 36px;gap:4%}h1{font-size:clamp(36px,3.5vw,50px);line-height:1.38;letter-spacing:-1.45px}h1 em:after{background:var(--mark);bottom:3%}
+.logo{letter-spacing:0;font:700 23px/1.2 "Microsoft YaHei",sans-serif}.brand{display:grid;place-items:center;background:var(--blue);color:white;width:34px;height:34px;border-radius:10px;transform:rotate(-5deg)}.brand .icon{width:24px;height:24px}.scene{display:grid;align-items:center;justify-items:center;background-color:var(--paper);border-radius:30px;min-height:0;padding:0;isolation:auto}.scene:before{z-index:0}.art{width:100%;position:relative;display:block;max-width:500px}.art text,.poster text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0}
+.node[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue),0 3px 0 var(--pale);color:var(--blue)}
+.node:hover,.node[aria-pressed=true]{background:var(--pale)}.num,.io span,.window{background:var(--pale);color:var(--blue)}.go .icon{border-color:currentColor}
+.readout{min-height:187px}.src{display:inline-block;line-height:1.65;color:var(--muted);font-size:12.5px}.src b{color:var(--blue);font-weight:600}
+.engine{background:var(--pale);border-color:var(--line)}.backend b{color:var(--blue)}.component p{font-size:14px}.component small{font-size:12px}.blueprint{grid-template-columns:.86fr 66px 2.14fr}
+.pad h3{font-size:21px;margin:6px 0 14px}.pad p{font-size:15px}.pad .small{font-size:13px}.answer{margin:15px 0 0}.answer.wait{background:#fff6df;border-color:#e4a52c}.answer.wait b,.answer.wait p{color:#835312}.answer b{font-size:16px}.answer p{font-size:14px}.tag{font-size:14px}.mist{background:#f5f7f9}
+.primary,.secondary,.mini{padding:9px 17px;border-radius:9px;font:600 14px/1.5 "Microsoft YaHei",sans-serif;background:var(--blue);color:white;border:1px solid var(--blue)}
+button:hover:not([disabled]){filter:brightness(.96)}button:disabled{cursor:default;opacity:.55}.secondary,.mini{border:1px solid #cbd5df;color:var(--ink);background:white}.mini{padding:5px 11px;font-size:13px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:19px 0 0}
+.data{display:grid;gap:9px;margin:14px 0}.datum{display:flex;align-items:baseline;gap:18px;justify-content:space-between;border-bottom:1px solid #dfe5ec;padding:7px 0 10px;font-size:15px}.datum:last-child{border:0;padding-bottom:4px}.datum span{color:var(--sub);flex:none}.datum b{text-align:right}.datum b.hot,.hot{color:var(--blue)}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:7px;background:var(--pale);color:var(--blue);padding:3px 10px;font-size:13px;font-weight:600}.pill.ok{background:#e5f5ec;color:#096048}.pill.wait{color:#925210;background:#fff0ca}
+.scenes{display:grid;gap:10px;margin-top:17px}.sample{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;gap:13px;padding:12px 15px;text-align:left;background:white}.sample[aria-pressed="true"]{border-color:var(--blue);background:var(--pale);box-shadow:inset 0 0 0 .5px var(--blue)}.sample i{font:600 14px var(--mono);color:var(--blue);display:grid;place-items:center;border-radius:50%;background:white;border:1px solid var(--line);min-width:31px;height:31px}.sample b,.sample small{display:block}.sample b{font-size:15px}.sample small{font-size:13px;margin-top:3px}
+.bottom{font-size:14px;color:var(--muted);padding:15px 24px;background:#fafbfc;border-top:1px solid var(--line)}.bottom code{font-size:13px}.topic{margin-bottom:15px;font-weight:bold;font-size:17px}.notice{margin-top:12px;font-size:14px}.overview{padding:0 0 8px}.metric{font-size:30px;line-height:1.25;font-weight:bold;color:var(--blue);margin:8px 0 15px}.metric small{font-size:14px;font-weight:400}.demoTag{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-top:8px}.ticket small{display:block}.chips .panel{box-shadow:none;border-radius:13px}.chips .panel h3{font-size:18px}.chips .panel p{font-size:15px}.inside details:first-child{border-top:0}.inside details>div{padding-left:28px}.end .flex{gap:13px}.end span{max-width:65%}.end{line-height:1.6}.end .icon{transform:rotate(180deg)}
+.progressTrack{height:13px;border-radius:20px;background:#ebeff5;margin:13px 0 16px;overflow:hidden}.progressTrack i{height:100%;display:block;background:var(--blue);border-radius:20px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 12px}.photo{padding:6px;border:1px solid var(--line);background:white;border-radius:11px;text-align:center}.photo svg{width:100%;display:block;border-radius:7px}.photo b{font-size:14px;display:block;padding:4px 0 1px}.photo .pill{font-size:12px;padding:2px 5px}.photo.focus{border:2px solid var(--blue);padding:5px}.photo small{font:12px var(--mono);margin-top:5px;display:block}
+.poster{width:100%;max-height:235px;display:block}.furniture{width:80px;flex:none}.rankRow{display:flex;align-items:center;gap:14px;padding:14px 10px;border-bottom:1px solid var(--line)}.rankRow:first-child{border:1px solid var(--blue);background:var(--pale);border-radius:10px}.rankRow:last-child{border-bottom:0}.rankRow b{font-size:15px}.rankRow small{display:block}.rankRow strong{margin-left:auto;font:700 21px var(--mono);color:var(--blue)}.calcLine{display:block;font:15px/1.7 var(--mono);margin:7px 0;color:var(--ink);background:#fff;padding:8px 10px;border:1px solid var(--line);border-radius:7px}.amountTag{display:inline-block;margin:0 7px 5px 0;padding:2px 9px;background:#edf2f6;font-size:13px;border-radius:6px}
+@media(max-width:1040px){.hero{gap:2%}.blueprint{grid-template-columns:.9fr 51px 2.1fr}.pad{padding:24px}.furniture{width:68px}.rankRow{gap:9px}.rankRow strong{font-size:17px}.readout{min-height:200px}}
+@media(max-width:960px){.blueprint{grid-template-columns:1fr}.services{grid-template-columns:repeat(3,minmax(0,1fr))}.sample b{font-size:14px}}
+@media(max-width:820px){.hero{gap:12px;padding:31px 0 23px}.scene{width:min(100%,460px)}.intro{font-size:16px}h1{font-size:clamp(29px,7.2vw,42px)}.logo{font-size:20px}.pad{padding:21px}.end span{max-width:none}.readout{min-height:0}.demoTag{font-size:12px}.sectionHead{margin-bottom:17px}.seg{max-width:100%}.photos{gap:16px}.photo{padding:8px}.photo.focus{padding:7px}.furniture{width:85px}.rankRow strong{font-size:20px}.rankRow{gap:16px}.chips .panel p{font-size:14px}}
+@media(max-width:620px){.services{grid-template-columns:1fr}.hero{padding-top:24px}.scene{max-width:400px}.pad{padding:18px}.brand{height:29px;width:29px}.pad h3{font-size:19px}.primary,.secondary{padding:9px 12px}.bottom{padding:13px 17px;font-size:13px}.photos{gap:6px}.photo{padding:4px}.photo.focus{padding:3px}.photo .pill{font-size:11px}.photo small{font-size:11px}.photo b{font-size:13px}.sample{padding:10px;gap:8px}.furniture{width:52px}.rankRow{gap:8px;padding:10px 5px}.rankRow b{font-size:13px}.rankRow strong{font-size:16px}.rankRow small{font-size:12px}.datum{gap:10px;font-size:14px}.ticket h3{font-size:17px}.inside details>div{padding-left:20px}.end .flex{gap:9px}.note{font-size:13px}.src{font-size:12px}.calcLine{font-size:13px}.intro{font-size:15px}.caution p{font-size:14px}.seg button{font-size:13px}.node small{font-size:12px}.sectionHead h2{font-size:22px}.seg .icon{display:none}}
+@media(max-width:370px){nav a{font-size:12px}.node small{font-size:11px}.pad{padding:15px}.photo b{font-size:12px}.photos{gap:4px}.rankRow .furniture{width:43px}.rankRow strong{font-size:15px}h1{font-size:27px}.sectionHead h2{font-size:20px}.sample b{font-size:14px}.src{font-size:11.5px}}
+@media print{.hero{display:block;padding:12px 0}.hero h1{font-size:24px}.intro{font-size:11pt}.art,.buttons,.demoTag,.reset,.end,#printBtn{display:none}.sample{padding:5px 10px}.scenes{gap:4px}.sample[aria-pressed=false]{display:none}.services{display:flex}.blueprint{display:block}.chips>div,.pad{padding:11px}.printLane p,.pad p,.chips .panel p,.component p,.bottom,.inside p{font-size:10pt}.photos{max-width:420px}.inside details{break-inside:avoid}.sectionHead h2{font-size:18pt}h1 em{color:#15283a}section{padding:16px 0}.poster{max-height:150px}.layers{break-inside:avoid}.readout,.seg,.print{display:none}.board{background:white}}
+/* A4 */
+@media print{
+ #map{padding-bottom:0}.layers{break-before:page;margin-top:0}.layers summary{padding:10px 18px}
+ #demo .two{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}
+ #demo .pad{padding:11px 14px}#demo .two>.pad+.pad{border-left:1px solid var(--line);border-top:0}
+ .tag{margin-bottom:6px}.data{margin:8px 0;gap:4px}.datum,.datum:last-child{font-size:10pt;padding:5px 0}
+ .bottom,.answer{font-size:10pt;padding:9px 14px;line-height:1.6}.bottom{break-inside:avoid}.answer p,.pad .small{line-height:1.6}
+ .pad h3,.pad .q,.answer b{font-size:12pt;margin:6px 0}.photos{gap:6px}.photo{padding:4px}.photo.focus{padding:3px}
+ .photo small,.photo b,.photo .pill{font-size:9pt}.scenes{margin-top:8px}.sample b,.sample small{font-size:10pt}
+ .sectionHead{margin-bottom:11px}.sectionHead p{margin-top:5px}.sectionHead h2{font-size:15pt}
+ #demo details:first-of-type,#limits{break-before:page}
+ #logic .choice{display:flex;gap:6px;margin:10px 0}#logic .choice button:not([aria-pressed="true"]){display:none}
+ #logic .rankRow{padding:6px 10px}#logic .rankRow .furniture{width:57px}
+ #logic .two{display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}#logic .rankRow{gap:7px}#logic .rankRow b{font-size:10pt}#logic .rankRow strong{font-size:12pt}
+ #logic .calcLine{font-size:10pt;padding:7px}.inside summary,#demo summary{padding:10px 16px}details p{line-height:1.65}
+}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+<symbol id="reply" viewBox="0 0 24 24"><path d="M3 3h18v15H9l-6 4V3zM8 8h8M8 12h5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5zM8 12l3 3 5-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M7 8h6M7 12h4"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7v.2"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v3H8zM8 13h1m3 0h.2m3.8 0h.1M8 17h1m3 0h.2m3.8 0h.1"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><path d="M8 4H4v18h16V4h-4M8 2h8v4H8zM8 14l3 3 5-6"/></symbol>
+<symbol id="table" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M2 14h20M10 9v11"/></symbol>
+<symbol id="id" viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><path d="M9 4H2v16h7M15 4h7v16h-7M12 2v3m0 4v6m0 4v3"/></symbol>
+<symbol id="fitness" viewBox="0 0 24 24"><path d="M4 9v6m3-9v12M17 6v12M20 9v6M1 12h3m3 0h10m3 0h3"/></symbol><symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4M18 8l2-2m-8 4v4l3 1"/></symbol><symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m2 18 6-5 3 2 5-5 6 5"/></symbol><symbol id="sofa" viewBox="0 0 24 24"><path d="M5 11V6q0-2 2-2h10q2 0 2 2v5M5 18v2m14-2v2M12 5v8M2 12q0-3 4-2v4h12v-4q4-1 4 2v4q0 2-2 2H4q-2 0-2-2z"/></symbol><symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol><symbol id="trend" viewBox="0 0 24 24"><path d="M3 3v17h18M7 14l5-5 3 3 6-7m-5 0h5v5"/></symbol><symbol id="room" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h9v4m0 3v2M10 3v5m0 2v2M17 3v8h4"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7-1 12 7c5-8 14-2 9 5z"/></symbol></defs></svg>
+<header><div class="wrap between">
+<a href="#top" class="logo"><i class="brand"><svg class="icon" aria-hidden="true"><use href="#sofa"/></svg></i>资产搭配<span>技术架构图解</span></a>
+<nav aria-label="章节"><a href="#map" class="on">架构全貌</a><a href="#demo" >风格承接</a><a href="#logic" >候选排序</a><a href="#limits" >场景边界</a></nav>
+<button class="print" id="printBtn"><svg class="icon" aria-hidden="true"><use href="#printer"/></svg>打印图解</button></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="kicker">家居资产搭配 · 多轮选品与场景替换</div>
+<h1>“沙发也照刚才的风格。”<br>系统怎么知道<em>换哪件</em>？</h1><p class="intro">上一轮选了一把北欧风餐椅，这一轮想换客厅沙发。系统沿用“北欧风”，只在沙发里挑选，再把选中的模型放到客厅原来的位置。</p>
+<a href="#map" class="go">看看它是怎么做的 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<figure class="scene" aria-label="客厅示意图中，用虚线标出需要替换的沙发，落地灯和绿植保持不变。"><svg class="art" viewBox="0 0 520 312" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-opacity=".13" flood-color="#243455"/></filter></defs><g transform="translate(10 9)" filter="url(#shadow)"><rect x="16" y="9" width="468" height="257" rx="15" fill="#fffbf3" stroke="#d7cde2" stroke-width="2"/><path d="M18 202H482V250Q482 264 468 264H32Q18 264 18 251Z" fill="#f3dec4"/><ellipse cx="241" cy="222" rx="168" ry="26" fill="#fff9ec" stroke="#bd9063" stroke-dasharray="5 4"/><g stroke="#433d4c" stroke-width="2.5"><path d="M399 208V61h3v147" fill="#bb9d6d"/><path d="m364 89 16-46h39l18 46z" fill="#ffda80"/><path d="M378 209h45l-4-8h-37z" fill="#726081"/><path d="M76 197v-62m0 38-18-17m18 2 16-21"/><path d="M76 155Q63 136 74 114Q89 132 76 155M70 166Q40 168 44 143Q65 143 70 166M79 155Q75 127 109 126Q107 152 79 155" fill="#8bb59a"/><path d="M54 174h44l-6 36H60z" fill="#ee9f78"/><rect x="178" y="27" width="118" height="60" rx="2" fill="white"/><circle cx="251" cy="52" r="15" fill="#f2a85b" stroke="none"/><path d="m185 80 34-38 30 38M221 80l25-24 42 24" fill="#9cbfa3" stroke="none"/></g><g transform="translate(121 93)"><g stroke="#443e42" stroke-width="2.7" stroke-linejoin="round"><path d="M30 107v16h9l4-16m169 0v16h-9l-4-16" fill="#ab754a"/><rect x="18" y="20" width="205" height="83" rx="21" fill="var(--sofa,#b7a0e2)"/><path d="M121 21v63" fill="none" opacity=".65"/><rect x="11" y="76" width="221" height="35" rx="10" fill="var(--sofa,#b7a0e2)"/><rect x="24" y="70" width="194" height="21" rx="10" fill="var(--sofa,#b7a0e2)"/><path d="M122 70v21"/><rect x="0" y="54" width="28" height="54" rx="11" fill="var(--sofa,#b7a0e2)"/><rect x="214" y="54" width="28" height="54" rx="11" fill="var(--sofa,#b7a0e2)"/><path d="m37 34 45 5-6 34-42-6z" fill="#ffda80"/><path d="m44 40 23 27m-11-27 17 19" opacity=".38"/><rect x="160" y="33" width="41" height="37" rx="7" transform="rotate(-11 181 52)" fill="#fff9ec"/></g></g></g><g transform="translate(118 112)" stroke="var(--blue)" fill="none" stroke-width="3" stroke-dasharray="9 7"><rect width="270" height="125" rx="17"/></g><g transform="translate(269 245)" filter="url(#shadow)"><rect width="218" height="46" rx="13" fill="var(--blue)"/><circle cx="20" cy="23" r="10" fill="#fff" opacity=".22"/><path d="m15 23 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="40" y="29" font-size="16" font-weight="700" fill="white">只换客厅里这张沙发</text></g></svg></figure></div>
+<section id="map"><div class="sectionHead between"><div><h2><span class="num">01</span>系统里的两条路线</h2><p>先找出最合适的候选，再把它放回原场景。点选不同步骤，看每一环传递哪些信息。</p></div><div class="seg" id="pathTabs" role="group" aria-label="选择流程"><button data-key="ask" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#room"/></svg>找到家具</button><button data-key="save" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#id"/></svg>替换场景</button></div></div>
+<div class="panel">
+<div id="route" role="group" aria-label="选择步骤"></div><div class="readout" id="readout" aria-live="polite"></div><div id="printLane" class="printLane"></div>
+</div>
+<div class="note"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span><b>“找到一件家具”和“在房间里看到它”是两个结果。</b> 前者需要检索与排序，后者还要写布局、建场景、刷新视角。排查问题时可以用固定模型跳过搜索，单独检查后半段。</span></div>
+<details class="layers" open><summary><span><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>这些工作分别由谁完成？</span></summary><div class="blueprint"><div class="component"><b><svg class="icon" aria-hidden="true"><use href="#room"/></svg>设计师的工作台</b><p>选择户型、房间与视角，上传参考图，通过对话指定需要改动的家具。</p><small>React · 场景预览</small></div><div class="connector">请求<span>⇄</span>结果</div>
+<div class="engine"><div class="backend"><b>后端服务 · 把一句话变成可执行的替换任务</b>FastAPI 处理会话，搭配工具把房间、家具位置、搜索条件和选中结果传给后续的场景服务。</div><div class="services"><div class="component"><b><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>会话与户型</b><p>保存正在编辑的户型、场景和当前关注的家具范围。</p><small>会话状态 · 房间映射</small></div><div class="component"><b><svg class="icon" aria-hidden="true"><use href="#search"/></svg>资产检索</b><p>根据商品标签查候选，结合相似度排序。模型编号用于回查家具。</p><small>标签库 · Qdrant 或本地检索</small></div><div class="component"><b><svg class="icon" aria-hidden="true"><use href="#sofa"/></svg>场景服务</b><p>更换目标位置的模型引用，重建场景后更新查看角度。</p><small>布局写入 · 建景 · 视角</small></div></div></div></div>
+<div class="layerCaption">这里的“资产”指一件可放进场景的家具模型及其资料，包括编号、品类、标签和文件路径。参考图帮助理解需求，最终仍然要从可用资产里选择。</div></details></section>
+<section id="demo"><div class="sectionHead between"><div><h2><span class="num">02</span>“照刚才的”到底保留了什么？</h2><p>第一轮固定为“餐厅的椅子换成北欧风”。选择下一句话，观察客厅里同一个位置。</p></div><button class="mini reset" id="reset">重置演示</button></div><div class="panel">
+<div class="two"><div class="pad"><div class="tag">第 2 轮 · 选择一句话</div><div class="scenes" role="group" id="follow" aria-label="选择后续要求">
+<button class="sample" data-key="0" aria-pressed="true"><i>1</i><span><b>客厅沙发也照刚才的风格。</b><small>明确引用上一轮</small></span></button>
+<button class="sample" data-key="1" aria-pressed="false"><i>2</i><span><b>客厅沙发改成现代简约风，蓝色。</b><small>指定新的风格和颜色</small></span></button>
+<button class="sample" data-key="2" aria-pressed="false"><i>3</i><span><b>客厅沙发换一款绿色的。</b><small>只说了颜色，没有引用上轮风格</small></span></button></div><div id="styleExplanation" aria-live="polite"></div></div>
+<div class="pad mist"><div class="between"><b>客厅 · 示意预览</b><span class="pill">只换沙发</span></div>
+<svg id="roomArt" class="poster" viewBox="0 0 500 280" role="img" aria-label="沙发位置固定，旁边绿植和灯具保持不变"><rect x="16" y="9" width="468" height="257" rx="15" fill="#fffbf3" stroke="#d7cde2" stroke-width="2"/><path d="M18 202H482V250Q482 264 468 264H32Q18 264 18 251Z" fill="#f3dec4"/><ellipse cx="241" cy="222" rx="168" ry="26" fill="#fff9ec" stroke="#bd9063" stroke-dasharray="5 4"/><g stroke="#433d4c" stroke-width="2.5"><path d="M399 208V61h3v147" fill="#bb9d6d"/><path d="m364 89 16-46h39l18 46z" fill="#ffda80"/><path d="M378 209h45l-4-8h-37z" fill="#726081"/><path d="M76 197v-62m0 38-18-17m18 2 16-21"/><path d="M76 155Q63 136 74 114Q89 132 76 155M70 166Q40 168 44 143Q65 143 70 166M79 155Q75 127 109 126Q107 152 79 155" fill="#8bb59a"/><path d="M54 174h44l-6 36H60z" fill="#ee9f78"/><rect x="178" y="27" width="118" height="60" rx="2" fill="white"/><circle cx="251" cy="52" r="15" fill="#f2a85b" stroke="none"/><path d="m185 80 34-38 30 38M221 80l25-24 42 24" fill="#9cbfa3" stroke="none"/></g><g transform="translate(121 93)"><g stroke="#443e42" stroke-width="2.7" stroke-linejoin="round"><path d="M30 107v16h9l4-16m169 0v16h-9l-4-16" fill="#ab754a"/><rect x="18" y="20" width="205" height="83" rx="21" fill="var(--sofa,#b7a0e2)"/><path d="M121 21v63" fill="none" opacity=".65"/><rect x="11" y="76" width="221" height="35" rx="10" fill="var(--sofa,#b7a0e2)"/><rect x="24" y="70" width="194" height="21" rx="10" fill="var(--sofa,#b7a0e2)"/><path d="M122 70v21"/><rect x="0" y="54" width="28" height="54" rx="11" fill="var(--sofa,#b7a0e2)"/><rect x="214" y="54" width="28" height="54" rx="11" fill="var(--sofa,#b7a0e2)"/><path d="m37 34 45 5-6 34-42-6z" fill="#ffda80"/><path d="m44 40 23 27m-11-27 17 19" opacity=".38"/><rect x="160" y="33" width="41" height="37" rx="7" transform="rotate(-11 181 52)" fill="#fff9ec"/></g></g></svg>
+<div id="styleFields" aria-live="polite"></div></div></div><div class="bottom">此图只演示目标范围和条件如何传递。沙发配色用来区分方案，图中没有调用真实资产库，也没有执行三维建景。风格承接逻辑见 <code>generate_search_context.py · _find_inherited_style</code>。</div><details><summary>如果参考图和文字不一致，听谁的？</summary><div><p>提取参考图的造型、颜色和材质后，程序优先保留用户明确说出的要求，再使用参考图提供的结构化线索，最后才用模型补充。搜索标签最多使用三个维度。</p><p>如果用户说“像这张图，但要轻盈，不要压空间”，程序会优先考虑视觉体量、支撑形式或空间感等线索。它们描述的是观感，不能代替真实尺寸。</p></div></details>
+<details><summary>一次改沙发和茶几，会发生什么？</summary><div><p>后端会为不同家具建立各自的检索任务并行处理。单项失败可以保留其他任务的结果。默认按件选择合格候选，另有房间协调开关，可兼顾多件家具之间的整体搭配。</p></div></details></div></section>
+<section id="logic"><div class="sectionHead between"><div><h2><span class="num">03</span>为什么最像的沙发没排第一？</h2><p>在三张虚构的沙发资料之间切换需求。这里使用通用检索的默认权重，固定相似度以便看清标签的影响。</p></div></div><div class="panel"><div class="two"><div class="pad mist"><div class="tag">选择检索条件</div><div class="choice" role="group" id="queries" aria-label="评分示例"><button data-key="0" aria-pressed="true">北欧风 · 蓝 · 布艺</button><button data-key="1" aria-pressed="false">现代简约 · 蓝 · 布艺</button><button data-key="2" aria-pressed="false">工业风 · 红 · 藤编</button></div><div id="ranks" aria-live="polite"></div>
+<p class="small" style="margin-top:14px">另有一把相似度 0.99 的椅子。因为品类不同，它在评分之前就已被排除。</p></div><div class="pad"><div class="tag">算一遍第一名的得分</div><div id="reason" aria-live="polite"></div></div></div><div class="bottom">三组得分已用项目原函数 <code>stage2/scoring.py</code> 核算。示例只展示通用默认排序。本地演示分支还会要求有商品图，并可将明确指定或承接的风格作为必须满足的条件。</div></div></section>
+<section id="limits"><div class="sectionHead between"><div><h2><span class="num">04</span>预览成功，能说明什么？</h2><p>从候选列表到最终预览，需要分别核对选品、替换位置和场景版本。</p></div></div>
+<div class="chips"><div class="panel"><h3><svg class="icon" aria-hidden="true"><use href="#search"/></svg>先看选品</h3><p>按模型编号核对品类和标签。默认逐件选优会再次检查品类。近似候选需要保留说明，高分也不代表每个条件都满足。</p></div><div class="panel"><h3><svg class="icon" aria-hidden="true"><use href="#room"/></svg>再看位置</h3><p>替换明细保留房间、品类、旧编号和新路径。用户只要求换一件家具时，要检查其他位置的引用有没有跟着变。</p></div><div class="panel"><h3><svg class="icon" aria-hidden="true"><use href="#pic"/></svg>最后看画面</h3><p>比较新旧方案时，尽量看同一个房间和角度。只请求渲染时，应展示现有场景，避免把预览和更换家具混为一件事。</p></div></div>
+<div class="panel inside"><details><summary>本地演示与完整平台有什么区别？</summary><div><p>完整平台架构使用 PostgreSQL 保存会话和任务，Qdrant 提供向量检索，并对接资产与场景服务。本地演示使用 SQLite、文件和本地资产，按字符组合的重合程度近似比较相似性。</p><p>本地演示可以为已核对的示例户型生成简化的透视预览。它依赖可用资料和预设条件，不能据此确认所有商品都能放下。</p></div></details>
+<details><summary>如果换完家具却看不到结果，应该从哪里查？</summary><div><p>先检查目标房间和实际可替换品类，再看候选模型编号及文件路径。指定一件已知可用的资产，可以通过固定替换入口绕过理解与选品，分别检查布局写入、场景构建、视角刷新与会话更新。</p><p>固定替换仍依赖已建好的场景及正确会话。某一步失败会阻止后续执行，已提交给外部服务的操作还需核对实际状态。</p></div></details></div>
+<div class="caution"><h3><svg class="icon" aria-hidden="true"><use href="#info"/></svg>参考图与商品数据如何处理</h3><p>真实项目启用远程视觉服务时，参考图可能发给外部模型。这里使用本页绘制的插图和虚构候选，不会读取户型文件、上传图片或修改任何设计方案。</p></div></section>
+</main><footer class="wrap end between"><span>资产搭配 · 技术架构图解　/　家居资产智能搭配 · ef9c3de · 源码与本地评分复核<br>页面使用示例数据，关闭或刷新即可重置。不会连接项目后台。</span><a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<script>
+'use strict';
+const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const byId=id=>document.getElementById(id);
+const source=(file,range)=>'<span class="src"><b>源码　</b>'+file+' · L'+range+'</span>';
+const labels={"ask":"找到家具","save":"替换场景"};
+const lanes={
+ "ask": [
+  [
+   "room",
+   "找准位置",
+   "房间与品类",
+   "先在当前户型里找到目标",
+   "系统读取当前会话的房间与已有家具，结合用户指令和前一轮的目标判断要操作哪里。“客厅沙发”会被拆成房间和家具品类。",
+   "“客厅沙发也照刚才的风格”",
+   "客厅中对应的沙发位置",
+   "backend/app/chat/agent/tools/style_match/stage1/resolve_rooms_and_cats.py",
+   "492-540"
+  ],
+  [
+   "reply",
+   "接续条件",
+   "文字与参考图",
+   "只继承这句话真正指向的风格",
+   "当用户明确说“沿用刚才的风格”，程序回看近期的用户描述。如果这次直接指定了新风格，就用新要求。用户指令优先于参考图和模型补充。",
+   "上轮北欧风餐椅，这轮指定沙发",
+   "目标是沙发，需要北欧风",
+   "backend/app/chat/agent/tools/style_match/stage1_5/generate_search_context.py",
+   "104-185"
+  ],
+  [
+   "search",
+   "筛选同类",
+   "标签与检索",
+   "先查沙发，椅子不进候选池",
+   "把需求转成检索描述和少量标签。在目标品类内，按风格、颜色等标签分别取候选，再按模型编号去重。多件待换家具可以同时查找。",
+   "客厅沙发和检索标签",
+   "去重后的同品类候选",
+   "backend/app/chat/agent/tools/style_match/stage2/multi_path_search.py",
+   "63-108"
+  ],
+  [
+   "calc",
+   "计算分数",
+   "匹配与相似",
+   "有多符合具体要求，整体又有多像？",
+   "程序计算每件候选的加权标签命中率，再与相似度合并。常规路径中，相似度用于给已入选的家具打分。所有标签都没有命中时，才尝试同品类近似候选。",
+   "标签命中情况与相似度",
+   "按综合分排序的沙发清单",
+   "backend/app/chat/agent/tools/style_match/stage2/multi_path_search.py",
+   "105-171"
+  ],
+  [
+   "sofa",
+   "选定模型",
+   "品类复核",
+   "选中前，再核对一次品类",
+   "默认逐件选择时，程序复核候选的实际品类，再取排在最前的合格项。没有合格沙发就留空，不会拿风格相近的椅子代替。也可配置同一房间内的整体协调。",
+   "沙发候选列表",
+   "选中的模型编号，或没有合格候选",
+   "backend/app/chat/agent/tools/style_match/stage3/select_best_per_asset.py",
+   "27-57"
+  ]
+ ],
+ "save": [
+  [
+   "id",
+   "替换引用",
+   "家具索引",
+   "定位房间里原来那一件",
+   "程序根据房间编号和家具列表中的位置，更新目标条目的模型引用，记下旧编号、新路径和选择理由。没有有效替换时返回未变更。",
+   "原场景与选中模型",
+   "更新的布局结构和替换明细",
+   "backend/app/chat/agent/tools/style_match/stage4/patch_structural_info.py",
+   "49-86"
+  ],
+  [
+   "file",
+   "写入布局",
+   "提交结构",
+   "把更新后的布局交给场景服务",
+   "场景服务需要的是整个房间的结构数据。写布局失败时，程序会带着错误返回，不继续提交建景。",
+   "更新后的房间结构",
+   "布局写入结果",
+   "backend/app/chat/agent/tools/style_match/stage4/apply_replacements.py",
+   "75-94"
+  ],
+  [
+   "stack",
+   "重建场景",
+   "等待任务",
+   "布局写完还需要重新建景",
+   "程序提交场景构建任务，并反复检查处理状态。拿到构建结果以后，才能继续获取新场景的视角。",
+   "已写入的布局",
+   "新场景编号与版本",
+   "backend/app/chat/agent/tools/style_match/stage4/apply_replacements.py",
+   "96-105"
+  ],
+  [
+   "pic",
+   "刷新视角",
+   "获取预览",
+   "视角决定你从哪里看这套家具",
+   "系统尝试从建景返回值或刷新后的结构信息中找回视角，必要时走备用路径。选中某件家具并不能保证用户已看到对应的新画面。",
+   "场景编号、版本和已有视角",
+   "可用的视角及场景结构",
+   "backend/app/chat/agent/tools/style_match/stage4/apply_replacements.py",
+   "106-116"
+  ],
+  [
+   "db",
+   "更新会话",
+   "继续下一轮",
+   "后续对话要接着刚刚的场景走",
+   "后端将新场景及视角同步到当前会话。如果获得新结构，还会重新整理房间与家具的对应关系。下一轮就能依据更新后的方案继续修改。",
+   "重建结果和刷新后的结构",
+   "本次会话中的新方案",
+   "backend/app/chat/agent/tools/style_match/stage4/apply_replacements.py",
+   "116-146"
+  ]
+ ]
+};
+const bindGroup=(id,fn)=>{
+ const root=byId(id);
+ root.addEventListener('click',event=>{
+   const btn=event.target.closest('button[data-key]'); if(!btn||!root.contains(btn))return;
+   root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   fn(btn.dataset.key);
+ });
+};
+let path='ask';
+function readStep(i){
+ const [,name,,heading,desc,input,output,file,range]=lanes[path][i];
+ byId('readout').innerHTML='<div><h3>'+heading+'</h3><p>'+desc+'</p>'+source(file,range)+'</div><div class="io"><div><span>收到</span>'+input+'</div><div><span>输出</span>'+output+'</div></div>';
+}
+function drawLane(id){
+ path=id;
+ byId('route').innerHTML=lanes[id].map(([pic,name,caption],i)=>'<button class="node" data-key="'+i+'" aria-pressed="'+(i===0)+'"><span class="seq">0'+(i+1)+'</span>'+icon(pic)+'<strong>'+name+'</strong><small>'+caption+'</small></button>').join('');
+ readStep(0);
+}
+bindGroup('pathTabs',drawLane);bindGroup('route',readStep);drawLane('ask');
+byId('printLane').innerHTML=['ask','save'].map(id=>'<h3>'+(labels[id])+'</h3>'+lanes[id].map((x,i)=>'<p><b>'+(i+1)+'. '+x[1]+'　</b>'+x[4]+'</p>').join('')).join('');
+
+const rows=list=>'<div class="data">'+list.map(([label,value,changed])=>'<div class="datum"><span>'+label+'</span><b class="'+(changed?'hot':'')+'">'+value+'</b></div>').join('')+'</div>';
+function note(title,explain,wait=false){return '<div class="answer'+(wait?' wait':'')+'"><b>'+title+'</b><p>'+explain+'</p></div>'}
+function press(id,key){byId(id).querySelectorAll('button[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===String(key))))}
+function changeStyle(id){
+ const [style,color,caption,title,desc]=[
+ ['北欧风 · 沿用上轮','#dec39d','未指定','沿用餐椅的风格，只换沙发','历史里提到的北欧风可以继续用。餐厅和椅子都不属于这次修改范围。'],
+ ['现代简约风 · 本轮指定','#7398c8','蓝色','明确的新要求优先','用户直接给出了风格，系统无须从历史里继续寻找北欧风。'],
+ ['未指定','#94b9a1','绿色','这轮只明确要求绿色','没有“照刚才”这样的承接词，不会仅凭上一条消息就把北欧风锁成要求。']
+ ][+id];
+ byId('roomArt').style.setProperty('--sofa',color);byId('styleFields').innerHTML=rows([['目标','客厅 · 沙发'],['风格条件',style,true],['颜色要求',caption]]);byId('styleExplanation').innerHTML=note(title,desc);
+}
+bindGroup('follow',changeStyle);changeStyle(0);
+byId('reset').onclick=()=>{press('follow',0);changeStyle(0)};
+const couch="<g stroke=\"#443e42\" stroke-width=\"2.7\" stroke-linejoin=\"round\"><path d=\"M30 107v16h9l4-16m169 0v16h-9l-4-16\" fill=\"#ab754a\"/><rect x=\"18\" y=\"20\" width=\"205\" height=\"83\" rx=\"21\" fill=\"var(--sofa,#b7a0e2)\"/><path d=\"M121 21v63\" fill=\"none\" opacity=\".65\"/><rect x=\"11\" y=\"76\" width=\"221\" height=\"35\" rx=\"10\" fill=\"var(--sofa,#b7a0e2)\"/><rect x=\"24\" y=\"70\" width=\"194\" height=\"21\" rx=\"10\" fill=\"var(--sofa,#b7a0e2)\"/><path d=\"M122 70v21\"/><rect x=\"0\" y=\"54\" width=\"28\" height=\"54\" rx=\"11\" fill=\"var(--sofa,#b7a0e2)\"/><rect x=\"214\" y=\"54\" width=\"28\" height=\"54\" rx=\"11\" fill=\"var(--sofa,#b7a0e2)\"/><path d=\"m37 34 45 5-6 34-42-6z\" fill=\"#ffda80\"/><path d=\"m44 40 23 27m-11-27 17 19\" opacity=\".38\"/><rect x=\"160\" y=\"33\" width=\"41\" height=\"37\" rx=\"7\" transform=\"rotate(-11 181 52)\" fill=\"#fff9ec\"/></g>";
+const pool=[['A','北欧风','米色','布艺',.82,'#dec39d'],['B','现代简约风','蓝色','布艺',.92,'#7398c8'],['C','北欧风','蓝色','皮革',.72,'#97b9d8']];
+function rank(i){
+ const query=[['北欧风','蓝色','布艺'],['现代简约风','蓝色','布艺'],['工业风','红色','藤编']][+i];
+ const all=pool.map(([id,style,color,mat,v,fill])=>{
+   const vals=[style,color,mat],matches=vals.map((x,j)=>x===query[j]),weight=matches.reduce((a,y,j)=>a+(y?[3,1,1][j]:0),0);
+   return {id,vals,matches,weight,v,fill,score:.7*weight/5+.3*v}
+ });
+ let candidates=all.filter(x=>x.weight>0),fallback=!candidates.length;
+ if(fallback)candidates=all;
+ candidates.sort((a,b)=>b.score-a.score);
+ byId('ranks').innerHTML=candidates.map(x=>'<div class="rankRow"><svg aria-hidden="true" viewBox="-3 10 250 120" class="furniture" style="--sofa:'+x.fill+'">'+couch+'</svg><div><b>'+x.id+' · '+x.vals.join(' / ')+'</b><small>标签 '+x.weight+'/5　相似度 '+x.v.toFixed(2)+'</small></div><strong>'+x.score.toFixed(3)+'</strong></div>').join('');
+ const top=candidates[0];
+ byId('reason').innerHTML='<h3>候选 '+top.id+'　'+(fallback?'同品类近似结果':'综合分最高')+'</h3><p>标签匹配占 70%，相似度占 30%。在这三个标签里，风格算 3 份，颜色和材质各算 1 份。</p>'+rows(query.map((x,j)=>[x,top.matches[j]?'命中 ＋'+[3,1,1][j]:'未命中',top.matches[j]]))+'<div class="calcLine">0.7 × '+top.weight+'/5 ＋ 0.3 × '+top.v.toFixed(2)+' ＝ '+top.score.toFixed(3)+'</div>'+note(...[
+ ['A 比 B 更符合要求','A 虽然不是蓝色，但命中了北欧风与布艺。B 相似度最高，却缺少权重更大的风格。A 与 C 标签分相同，靠相似度胜出。'],
+ ['B 的三项标签全部命中','只改变风格，B 就从上一轮的末位升到首位。'],
+ ['三个候选都没命中标签','标签一项都没找到时，才尝试同品类的近似检索。B 只在相似度上领先，不能说它符合工业风、红色或藤编。',true]
+ ][+i]);
+}
+bindGroup('queries',rank);rank(0);
+const links=Array.from(document.querySelectorAll('nav a'));
+const sectionNodes=links.map(a=>document.querySelector(a.hash));
+function activeLink(){
+ let r=0;
+ sectionNodes.forEach((s,i)=>{if(s.getBoundingClientRect().top<=135)r=i});
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)r=links.length-1;
+ links.forEach((a,i)=>{a.classList.toggle('on',i===r);if(i===r)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',activeLink,{passive:true});addEventListener('resize',activeLink);activeLink();
+byId('printBtn').addEventListener('click',()=>window.print());
+let collapsed=[];
+addEventListener('beforeprint',()=>{collapsed=Array.from(document.querySelectorAll('details:not([open])'));collapsed.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>collapsed.forEach(d=>d.open=false));
+</script>
+</body></html>

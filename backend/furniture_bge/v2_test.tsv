@@ -1,0 +1,40 @@
+attribute	sofa	想给沙发套子选草绿那一系，面料得是织物	Green Fabric
+attribute	bed	灰调卧室，床架也得是灰的，偏布面	Grey Fabric
+attribute	dinning_table	餐台要硬质石头的台面，颜色走灰调	Stone Grey
+attribute	wardrobe	衣橱来个白木的，别有别的主色	White Wood
+attribute	desk	给我看胡桃色那类写字台，主材用木头	Brown Wood
+attribute	chair	餐椅边边要裹起来的软垫感觉	Soft_Wrapped
+attribute	book_cabinet	要个木书架，偏沙米色	Wood Beige_Taupe
+attribute	carpet	客厅地上想铺块有几何图形的地垫	Geometric
+attribute	lighting	岛台上方的灯我想用纯黑那一挂的	Black
+attribute	sofa	想看看沙发有没有真皮质感的，主材要皮革	Leather
+negative	sofa	别拿布的给我了，这回就看皮面沙发	Leather !Fabric
+negative	carpet	地垫别选花花绿绿的，挑灰底织物	Grey Fabric !Multi
+negative	wardrobe	不要白色的大衣橱了，改成灰色木柜	Grey Wood !White
+negative	dinning_table	别选石头大板，想要棕色的木餐桌	Brown Wood !Stone
+negative	bed	床架我不喜欢软布的，选木的就好	Wood !Fabric
+negative	desk	书桌别给我选褐色，找灰色的	Grey !Brown
+negative	lighting	灯再看看，黑的免了，只看白的	White !Black
+negative	chair	餐椅换成金属为主，塑料的先排除	Metal !Plastic
+negative	book_cabinet	书柜别再配米色的，我要棕木色的	Wood Brown !Beige_Taupe
+negative	sofa	沙发别推荐皮的，想要绿颜色的布沙发	Green Fabric !Leather
+style	sofa	客厅走原木路线，沙发框架也选木的	原木风 Wood
+style	carpet	给北欧调性的客厅配张灰毯子	北欧风 Grey
+style	bed	次卧床想有点法式味道，选布面的	法式风 Fabric
+style	desk	找款偏侘寂调性的写字台	侘寂风
+style	book_cabinet	有没有中古范儿的木质书架	中古风 Wood
+style	wardrobe	米色系的衣柜，跟奶油风的房间搭	奶油风 Beige_Taupe
+style	dinning_table	给我找件现代简约的石材饭桌	现代简约风 Stone
+style	carpet	地毯希望跟侘寂的调子搭得来，材质要布的	侘寂风 Fabric
+style	sofa	想找适合奶油风客厅的布面长沙发	奶油风 Fabric
+style	bed	请挑一个偏原木风格的木制床	原木风 Wood
+followup	sofa	新家整体按北欧风做。 沙发沿用这个风格，再限定灰色。	北欧风 Grey
+followup	bed	想把床换成布的。 刚看了色卡，再加个条件，灰调。	Fabric Grey
+followup	dinning_table	餐桌想要棕色。 前面颜色不变，材质改木头。	Brown Wood
+followup	carpet	地毯要奶油风。 按上面说的，再选织物那种。	奶油风 Fabric
+followup	book_cabinet	书房其他家具都是宋式美学风。 书架照着搭，选木制。	宋式美学风 Wood
+followup	wardrobe	我想给衣柜选现代简约的。 延续这个，柜体偏灰。	现代简约风 Grey
+followup	desk	书房要自然原木风。 换个跟房间一致的木书桌。	原木风 Wood
+followup	sofa	沙发想挑块布面料。 布面不变，颜色选灰的。	Fabric Grey
+followup	chair	给我搭配原木风的餐桌。 配套椅子也按这个风格找一把。	原木风
+followup	lighting	餐厅灯具想用黑色。 改主意了，灯换成白的，别选黑色。	White !Black

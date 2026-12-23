@@ -7,10 +7,15 @@ import re
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
+from runpy import run_path
 from zipfile import ZipFile
 
-from app.config import PROJECT_ROOT, settings
-from app.chat.agent.tools.cat_mapping import ALIAS_TO_CANONICAL
+from app.archive_overlay import enrich_archived, read_enrichment
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+# Loading the tools package would initialize database and vector clients in offline training.
+ALIAS_TO_CANONICAL = run_path(str(PROJECT_ROOT / 'app/chat/agent/tools/cat_mapping.py'))['ALIAS_TO_CANONICAL']
 
 BATH_VANITY = "卫浴/浴室柜"
 PRODUCT_NAMES = {
@@ -35,6 +40,8 @@ _STYLE_WORDS = (
 
 @lru_cache(maxsize=1)
 def materials_root() -> Path | None:
+    from app.config import settings
+
     names = ("知识底座前置任务材料", "知识底座前置任务材料同步")
     candidates = (
         [Path(settings.LOCAL_DEMO_MATERIALS)] if settings.LOCAL_DEMO_MATERIALS
@@ -190,5 +197,7 @@ def load_catalog(categories: set[str]):
     assets, views = load_photo_catalog(root)
     archive = next(root.rglob("资产标签json.zip"), None)
     if archive:
-        assets.update((item["modelID"], item) for item in _archived_tags(archive, categories))
+        extra = read_enrichment(archive, PROJECT_ROOT / "data/local-demo/archive-metadata.json")
+        for item in _archived_tags(archive, categories):
+            assets[item["modelID"]] = enrich_archived(item, extra.get(item["modelName"], {}))
     return assets, {model_id: files[0] for model_id, files in views.items()}
